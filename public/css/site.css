@@ -385,7 +385,7 @@ svg {
 
 .section-nav__inner {
   display: flex;
-  gap: 28px;
+  align-items: center;
   overflow-x: auto;
   white-space: nowrap;
   scrollbar-width: none;
@@ -398,24 +398,65 @@ svg {
 }
 
 .section-nav a {
+  flex: none;
   display: inline-flex;
   align-items: center;
-  gap: 8px;
   min-height: 44px;
   color: var(--text-muted);
 }
 
-.section-nav a span {
+/* one block in the chain */
+.section-nav__block {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  height: 30px;
+  padding: 0 10px;
+  background: var(--surface);
+  border: 1px solid var(--line-tag);
+  border-radius: var(--radius);
+  transition:
+    border-color 0.15s ease,
+    background-color 0.15s ease;
+}
+
+.section-nav__num {
   color: var(--text-faint);
 }
 
-.section-nav a:hover,
+/* the link between two blocks */
+.section-nav__link {
+  flex: none;
+  width: 10px;
+  height: 1px;
+  background: var(--line-strong);
+}
+
+.section-nav a:hover {
+  color: var(--text);
+}
+
+.section-nav a:hover .section-nav__block {
+  border-color: var(--line-strong);
+}
+
 .section-nav a[aria-current] {
   color: var(--text);
 }
 
-.section-nav a[aria-current] span {
+.section-nav a[aria-current] .section-nav__block {
+  background: var(--surface-2);
+  border-color: var(--accent);
+}
+
+.section-nav a[aria-current] .section-nav__num {
   color: var(--accent);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .section-nav__block {
+    transition: none;
+  }
 }
 
 /* -------------------------------------------------------------------

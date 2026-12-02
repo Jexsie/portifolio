@@ -1,10 +1,11 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { Fragment, useEffect, useState } from "react";
 import { sections } from "../data/site";
 
 /**
- * Numbered section index. On the home page it links to in-page anchors and
+ * Numbered section index, drawn as a chain of blocks: each section is a
+ * block, joined to the next by a short link. On the home page it links to in-page anchors and
  * highlights the section in view; elsewhere it links back to the home page
  * and highlights `current`.
  */
@@ -36,15 +37,19 @@ export default function SectionNav({ current }: { current?: string }) {
   return (
     <nav aria-label="Sections" className="section-nav">
       <div className="container section-nav__inner">
-        {sections.map((s) => (
-          <a
-            key={s.id}
-            href={onHome ? `#${s.id}` : s.id === "posts" ? "/posts" : `/#${s.id}`}
-            aria-current={active === s.id ? (onHome ? "location" : "page") : undefined}
-          >
-            <span>{s.num}</span>
-            {s.label}
-          </a>
+        {sections.map((s, i) => (
+          <Fragment key={s.id}>
+            {i > 0 && <span aria-hidden="true" className="section-nav__link" />}
+            <a
+              href={onHome ? `#${s.id}` : s.id === "posts" ? "/posts" : `/#${s.id}`}
+              aria-current={active === s.id ? (onHome ? "location" : "page") : undefined}
+            >
+              <span className="section-nav__block">
+                <span className="section-nav__num">{s.num}</span>
+                {s.label}
+              </span>
+            </a>
+          </Fragment>
         ))}
       </div>
     </nav>
