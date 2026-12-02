@@ -164,18 +164,20 @@ export default function Home() {
               <h4 className="feature__title">Hiero Enterprise JS</h4>
               <p>
                 It removes the glue code between the Hiero SDK and a real
-                Node.js service, so Express, Fastify and NestJS applications get
-                typed access to accounts, tokens, NFTs, contracts and topics
-                with no client setup.
+                application, so Node.js services, browser apps and React Native
+                apps get typed access to accounts, tokens, NFTs, topics, files,
+                contracts and schedules with no client setup.
               </p>
               <p>
-                The write path, enterprise-core, holds the network client and
-                operator keys. The read path, enterprise-mirror, is a
-                zero-dependency mirror-node client with pagination, filters and
-                rate limiting. Both sit behind one interface.
+                The write path, enterprise-core, sends transactions and can sign
+                through a wallet, KMS or backend instead of holding a private
+                key. The read path, enterprise-mirror, is a zero-dependency
+                mirror-node client with pagination, filters and rate limiting.
+                Core is tested against the Hiero SDK TCK, the same conformance
+                suite that checks the official SDKs.
               </p>
               <p className="badge">
-                Hiero bounty winner, Hedera Hello Future: Apex, 2026
+                Hiero bounty winner, Ascension 2.0, 2026
               </p>
               <a
                 href="https://github.com/hiero-hackers/hiero-enterprise-js"

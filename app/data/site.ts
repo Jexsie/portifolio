@@ -132,7 +132,7 @@ export const openSource = [
     org: "hiero-hackers",
     role: "Creator, maintainer",
     detail: "Apache-2.0",
-    body: "A TypeScript monorepo that gives Node.js services typed access to the network, shipped with CI, coverage reporting and an OpenSSF Scorecard.",
+    body: "A TypeScript monorepo that gives Node.js, browser and React Native apps typed access to the network, tested against the Hiero SDK TCK and shipped with CI, coverage reporting and an OpenSSF Scorecard.",
   },
   {
     name: "Eclipse Adoptium",
@@ -208,7 +208,7 @@ export const recognition = [
   {
     when: "2026",
     title: "Hiero bounty winner",
-    body: "Hedera Hello Future: Apex hackathon. The winning entry was Hiero Enterprise JS, which ships ready-to-use functions and removes the boilerplate needed to set up a client and perform transactions.",
+    body: "Ascension 2.0 hackathon. The winning entry was Hiero Enterprise JS, which ships ready-to-use functions and removes the boilerplate needed to set up a client and perform transactions.",
   },
   {
     when: "2024",
